@@ -3,6 +3,8 @@
 
 #include <QDialog>
 
+class QComboBox;
+class QLabel;
 class QLineEdit;
 class QPushButton;
 class QRadioButton;
@@ -11,6 +13,8 @@ class QRadioButton;
 // 对话框只负责收集并校验输入，Git 命令仍由 GitRepositoryManager 异步执行。
 class RemoteRepositoryDialog : public QDialog
 {
+    Q_OBJECT
+
 public:
     enum class Mode
     {
@@ -28,19 +32,27 @@ public:
     QString remoteUrl() const;
     QString remoteBranch() const;
 
+private slots:
+    void onUrlChanged(const QString &url);
+    void onBranchesReady(const QStringList &branches);
+    void onFetchBranchesFailed(const QString &errorMessage);
+
 private:
     void chooseBareRepository();
     void updateSourceMode();
     void updateConfirmState();
     void validateAndAccept();
     bool isBareRepository(const QString &path) const;
+    void fetchBranches();
+    void updateBranchCombo(const QStringList &branches);
 
     Mode m_mode;
     QLineEdit *m_remoteNameEdit;
     QRadioButton *m_networkRadio;
     QRadioButton *m_localRadio;
     QLineEdit *m_remoteUrlEdit;
-    QLineEdit *m_branchEdit;
+    QComboBox *m_branchCombo;
+    QLabel *m_fetchingLabel;
     QPushButton *m_browseButton;
     QPushButton *m_confirmButton;
 };

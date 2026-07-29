@@ -93,6 +93,7 @@ SOURCES       = main.cpp \
 		GeneratedFiles/debug/moc_gitterminalwidget.cpp \
 		GeneratedFiles/debug/moc_mainwindow.cpp \
 		GeneratedFiles/debug/moc_networkinterfacemodel.cpp \
+		GeneratedFiles/debug/moc_remoterepositorydialog.cpp \
 		GeneratedFiles/debug/moc_sshauthenticationdialog.cpp \
 		GeneratedFiles/debug/moc_thememanager.cpp
 OBJECTS       = debug/main.o \
@@ -137,6 +138,7 @@ OBJECTS       = debug/main.o \
 		debug/moc_gitterminalwidget.o \
 		debug/moc_mainwindow.o \
 		debug/moc_networkinterfacemodel.o \
+		debug/moc_remoterepositorydialog.o \
 		debug/moc_sshauthenticationdialog.o \
 		debug/moc_thememanager.o
 DIST          = /opt/qt5.12.12/mkspecs/features/spec_pre.prf \
@@ -796,9 +798,9 @@ compiler_moc_predefs_clean:
 GeneratedFiles/debug/moc_predefs.h: /opt/qt5.12.12/mkspecs/features/data/dummy.cpp
 	g++ -pipe -finput-charset=UTF-8 -g -std=gnu++11 -Wall -W -dM -E -o GeneratedFiles/debug/moc_predefs.h /opt/qt5.12.12/mkspecs/features/data/dummy.cpp
 
-compiler_moc_header_make_all: GeneratedFiles/debug/moc_barerepositorymanager.cpp GeneratedFiles/debug/moc_commitfilediffdialog.cpp GeneratedFiles/debug/moc_commitgraphdelegate.cpp GeneratedFiles/debug/moc_commitmodel.cpp GeneratedFiles/debug/moc_clonedialog.cpp GeneratedFiles/debug/moc_createrepositorydialog.cpp GeneratedFiles/debug/moc_deploymentsdialog.cpp GeneratedFiles/debug/moc_deploymentwizard.cpp GeneratedFiles/debug/moc_diffdialog.cpp GeneratedFiles/debug/moc_filestatusmodel.cpp GeneratedFiles/debug/moc_gitcommandlogger.cpp GeneratedFiles/debug/moc_gitrepositorymanager.cpp GeneratedFiles/debug/moc_gitservermanager.cpp GeneratedFiles/debug/moc_gitservice.cpp GeneratedFiles/debug/moc_gitterminalwidget.cpp GeneratedFiles/debug/moc_mainwindow.cpp GeneratedFiles/debug/moc_networkinterfacemodel.cpp GeneratedFiles/debug/moc_sshauthenticationdialog.cpp GeneratedFiles/debug/moc_thememanager.cpp
+compiler_moc_header_make_all: GeneratedFiles/debug/moc_barerepositorymanager.cpp GeneratedFiles/debug/moc_commitfilediffdialog.cpp GeneratedFiles/debug/moc_commitgraphdelegate.cpp GeneratedFiles/debug/moc_commitmodel.cpp GeneratedFiles/debug/moc_clonedialog.cpp GeneratedFiles/debug/moc_createrepositorydialog.cpp GeneratedFiles/debug/moc_deploymentsdialog.cpp GeneratedFiles/debug/moc_deploymentwizard.cpp GeneratedFiles/debug/moc_diffdialog.cpp GeneratedFiles/debug/moc_filestatusmodel.cpp GeneratedFiles/debug/moc_gitcommandlogger.cpp GeneratedFiles/debug/moc_gitrepositorymanager.cpp GeneratedFiles/debug/moc_gitservermanager.cpp GeneratedFiles/debug/moc_gitservice.cpp GeneratedFiles/debug/moc_gitterminalwidget.cpp GeneratedFiles/debug/moc_mainwindow.cpp GeneratedFiles/debug/moc_networkinterfacemodel.cpp GeneratedFiles/debug/moc_remoterepositorydialog.cpp GeneratedFiles/debug/moc_sshauthenticationdialog.cpp GeneratedFiles/debug/moc_thememanager.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) GeneratedFiles/debug/moc_barerepositorymanager.cpp GeneratedFiles/debug/moc_commitfilediffdialog.cpp GeneratedFiles/debug/moc_commitgraphdelegate.cpp GeneratedFiles/debug/moc_commitmodel.cpp GeneratedFiles/debug/moc_clonedialog.cpp GeneratedFiles/debug/moc_createrepositorydialog.cpp GeneratedFiles/debug/moc_deploymentsdialog.cpp GeneratedFiles/debug/moc_deploymentwizard.cpp GeneratedFiles/debug/moc_diffdialog.cpp GeneratedFiles/debug/moc_filestatusmodel.cpp GeneratedFiles/debug/moc_gitcommandlogger.cpp GeneratedFiles/debug/moc_gitrepositorymanager.cpp GeneratedFiles/debug/moc_gitservermanager.cpp GeneratedFiles/debug/moc_gitservice.cpp GeneratedFiles/debug/moc_gitterminalwidget.cpp GeneratedFiles/debug/moc_mainwindow.cpp GeneratedFiles/debug/moc_networkinterfacemodel.cpp GeneratedFiles/debug/moc_sshauthenticationdialog.cpp GeneratedFiles/debug/moc_thememanager.cpp
+	-$(DEL_FILE) GeneratedFiles/debug/moc_barerepositorymanager.cpp GeneratedFiles/debug/moc_commitfilediffdialog.cpp GeneratedFiles/debug/moc_commitgraphdelegate.cpp GeneratedFiles/debug/moc_commitmodel.cpp GeneratedFiles/debug/moc_clonedialog.cpp GeneratedFiles/debug/moc_createrepositorydialog.cpp GeneratedFiles/debug/moc_deploymentsdialog.cpp GeneratedFiles/debug/moc_deploymentwizard.cpp GeneratedFiles/debug/moc_diffdialog.cpp GeneratedFiles/debug/moc_filestatusmodel.cpp GeneratedFiles/debug/moc_gitcommandlogger.cpp GeneratedFiles/debug/moc_gitrepositorymanager.cpp GeneratedFiles/debug/moc_gitservermanager.cpp GeneratedFiles/debug/moc_gitservice.cpp GeneratedFiles/debug/moc_gitterminalwidget.cpp GeneratedFiles/debug/moc_mainwindow.cpp GeneratedFiles/debug/moc_networkinterfacemodel.cpp GeneratedFiles/debug/moc_remoterepositorydialog.cpp GeneratedFiles/debug/moc_sshauthenticationdialog.cpp GeneratedFiles/debug/moc_thememanager.cpp
 GeneratedFiles/debug/moc_barerepositorymanager.cpp: src/barerepositorymanager.h \
 		/opt/qt5.12.12/include/QtCore/QObject \
 		/opt/qt5.12.12/include/QtCore/qobject.h \
@@ -2413,6 +2415,115 @@ GeneratedFiles/debug/moc_networkinterfacemodel.cpp: src/networkinterfacemodel.h 
 		GeneratedFiles/debug/moc_predefs.h \
 		/opt/qt5.12.12/bin/moc
 	/opt/qt5.12.12/bin/moc $(DEFINES) --include /home/user/gitManager/GeneratedFiles/debug/moc_predefs.h -I/opt/qt5.12.12/mkspecs/linux-g++ -I/home/user/gitManager -I/home/user/gitManager/src -I/home/user/gitManager/GeneratedFiles -I/home/user/gitManager -I/home/user/gitManager/GeneratedFiles/Debug -I/opt/qt5.12.12/include -I/opt/qt5.12.12/include/QtWidgets -I/opt/qt5.12.12/include/QtGui -I/opt/qt5.12.12/include/QtNetwork -I/opt/qt5.12.12/include/QtCore -I/opt/kpgcc_release/include/c++/9.3.1 -I/opt/kpgcc_release/include/c++/9.3.1/aarch64-unknown-linux-gnu -I/opt/kpgcc_release/include/c++/9.3.1/backward -I/opt/kpgcc_release/lib/gcc/aarch64-unknown-linux-gnu/9.3.1/include -I/opt/kpgcc_release/lib/gcc/aarch64-unknown-linux-gnu/9.3.1/include-fixed -I/usr/local/include -I/opt/kpgcc_release/include -I/usr/include/aarch64-linux-gnu -I/usr/include src/networkinterfacemodel.h -o GeneratedFiles/debug/moc_networkinterfacemodel.cpp
+
+GeneratedFiles/debug/moc_remoterepositorydialog.cpp: src/remoterepositorydialog.h \
+		/opt/qt5.12.12/include/QtWidgets/QDialog \
+		/opt/qt5.12.12/include/QtWidgets/qdialog.h \
+		/opt/qt5.12.12/include/QtWidgets/qtwidgetsglobal.h \
+		/opt/qt5.12.12/include/QtGui/qtguiglobal.h \
+		/opt/qt5.12.12/include/QtCore/qglobal.h \
+		/opt/qt5.12.12/include/QtCore/qconfig-bootstrapped.h \
+		/opt/qt5.12.12/include/QtCore/qconfig.h \
+		/opt/qt5.12.12/include/QtCore/qtcore-config.h \
+		/opt/qt5.12.12/include/QtCore/qsystemdetection.h \
+		/opt/qt5.12.12/include/QtCore/qprocessordetection.h \
+		/opt/qt5.12.12/include/QtCore/qcompilerdetection.h \
+		/opt/qt5.12.12/include/QtCore/qtypeinfo.h \
+		/opt/qt5.12.12/include/QtCore/qsysinfo.h \
+		/opt/qt5.12.12/include/QtCore/qlogging.h \
+		/opt/qt5.12.12/include/QtCore/qflags.h \
+		/opt/qt5.12.12/include/QtCore/qatomic.h \
+		/opt/qt5.12.12/include/QtCore/qbasicatomic.h \
+		/opt/qt5.12.12/include/QtCore/qatomic_bootstrap.h \
+		/opt/qt5.12.12/include/QtCore/qgenericatomic.h \
+		/opt/qt5.12.12/include/QtCore/qatomic_cxx11.h \
+		/opt/qt5.12.12/include/QtCore/qatomic_msvc.h \
+		/opt/qt5.12.12/include/QtCore/qglobalstatic.h \
+		/opt/qt5.12.12/include/QtCore/qmutex.h \
+		/opt/qt5.12.12/include/QtCore/qnumeric.h \
+		/opt/qt5.12.12/include/QtCore/qversiontagging.h \
+		/opt/qt5.12.12/include/QtGui/qtgui-config.h \
+		/opt/qt5.12.12/include/QtWidgets/qtwidgets-config.h \
+		/opt/qt5.12.12/include/QtWidgets/qwidget.h \
+		/opt/qt5.12.12/include/QtGui/qwindowdefs.h \
+		/opt/qt5.12.12/include/QtCore/qobjectdefs.h \
+		/opt/qt5.12.12/include/QtCore/qnamespace.h \
+		/opt/qt5.12.12/include/QtCore/qobjectdefs_impl.h \
+		/opt/qt5.12.12/include/QtGui/qwindowdefs_win.h \
+		/opt/qt5.12.12/include/QtCore/qobject.h \
+		/opt/qt5.12.12/include/QtCore/qstring.h \
+		/opt/qt5.12.12/include/QtCore/qchar.h \
+		/opt/qt5.12.12/include/QtCore/qbytearray.h \
+		/opt/qt5.12.12/include/QtCore/qrefcount.h \
+		/opt/qt5.12.12/include/QtCore/qarraydata.h \
+		/opt/qt5.12.12/include/QtCore/qstringliteral.h \
+		/opt/qt5.12.12/include/QtCore/qstringalgorithms.h \
+		/opt/qt5.12.12/include/QtCore/qstringview.h \
+		/opt/qt5.12.12/include/QtCore/qstringbuilder.h \
+		/opt/qt5.12.12/include/QtCore/qlist.h \
+		/opt/qt5.12.12/include/QtCore/qalgorithms.h \
+		/opt/qt5.12.12/include/QtCore/qiterator.h \
+		/opt/qt5.12.12/include/QtCore/qhashfunctions.h \
+		/opt/qt5.12.12/include/QtCore/qpair.h \
+		/opt/qt5.12.12/include/QtCore/qbytearraylist.h \
+		/opt/qt5.12.12/include/QtCore/qstringlist.h \
+		/opt/qt5.12.12/include/QtCore/qregexp.h \
+		/opt/qt5.12.12/include/QtCore/qstringmatcher.h \
+		/opt/qt5.12.12/include/QtCore/qcoreevent.h \
+		/opt/qt5.12.12/include/QtCore/qscopedpointer.h \
+		/opt/qt5.12.12/include/QtCore/qmetatype.h \
+		/opt/qt5.12.12/include/QtCore/qvarlengtharray.h \
+		/opt/qt5.12.12/include/QtCore/qcontainerfwd.h \
+		/opt/qt5.12.12/include/QtCore/qobject_impl.h \
+		/opt/qt5.12.12/include/QtCore/qmargins.h \
+		/opt/qt5.12.12/include/QtGui/qpaintdevice.h \
+		/opt/qt5.12.12/include/QtCore/qrect.h \
+		/opt/qt5.12.12/include/QtCore/qsize.h \
+		/opt/qt5.12.12/include/QtCore/qpoint.h \
+		/opt/qt5.12.12/include/QtGui/qpalette.h \
+		/opt/qt5.12.12/include/QtGui/qcolor.h \
+		/opt/qt5.12.12/include/QtGui/qrgb.h \
+		/opt/qt5.12.12/include/QtGui/qrgba64.h \
+		/opt/qt5.12.12/include/QtGui/qbrush.h \
+		/opt/qt5.12.12/include/QtCore/qvector.h \
+		/opt/qt5.12.12/include/QtGui/qmatrix.h \
+		/opt/qt5.12.12/include/QtGui/qpolygon.h \
+		/opt/qt5.12.12/include/QtGui/qregion.h \
+		/opt/qt5.12.12/include/QtCore/qdatastream.h \
+		/opt/qt5.12.12/include/QtCore/qiodevice.h \
+		/opt/qt5.12.12/include/QtCore/qline.h \
+		/opt/qt5.12.12/include/QtGui/qtransform.h \
+		/opt/qt5.12.12/include/QtGui/qpainterpath.h \
+		/opt/qt5.12.12/include/QtGui/qimage.h \
+		/opt/qt5.12.12/include/QtGui/qpixelformat.h \
+		/opt/qt5.12.12/include/QtGui/qpixmap.h \
+		/opt/qt5.12.12/include/QtCore/qsharedpointer.h \
+		/opt/qt5.12.12/include/QtCore/qshareddata.h \
+		/opt/qt5.12.12/include/QtCore/qhash.h \
+		/opt/qt5.12.12/include/QtCore/qsharedpointer_impl.h \
+		/opt/qt5.12.12/include/QtGui/qfont.h \
+		/opt/qt5.12.12/include/QtGui/qfontmetrics.h \
+		/opt/qt5.12.12/include/QtGui/qfontinfo.h \
+		/opt/qt5.12.12/include/QtWidgets/qsizepolicy.h \
+		/opt/qt5.12.12/include/QtGui/qcursor.h \
+		/opt/qt5.12.12/include/QtGui/qkeysequence.h \
+		/opt/qt5.12.12/include/QtGui/qevent.h \
+		/opt/qt5.12.12/include/QtCore/qvariant.h \
+		/opt/qt5.12.12/include/QtCore/qmap.h \
+		/opt/qt5.12.12/include/QtCore/qdebug.h \
+		/opt/qt5.12.12/include/QtCore/qtextstream.h \
+		/opt/qt5.12.12/include/QtCore/qlocale.h \
+		/opt/qt5.12.12/include/QtCore/qset.h \
+		/opt/qt5.12.12/include/QtCore/qcontiguouscache.h \
+		/opt/qt5.12.12/include/QtCore/qurl.h \
+		/opt/qt5.12.12/include/QtCore/qurlquery.h \
+		/opt/qt5.12.12/include/QtCore/qfile.h \
+		/opt/qt5.12.12/include/QtCore/qfiledevice.h \
+		/opt/qt5.12.12/include/QtGui/qvector2d.h \
+		/opt/qt5.12.12/include/QtGui/qtouchdevice.h \
+		GeneratedFiles/debug/moc_predefs.h \
+		/opt/qt5.12.12/bin/moc
+	/opt/qt5.12.12/bin/moc $(DEFINES) --include /home/user/gitManager/GeneratedFiles/debug/moc_predefs.h -I/opt/qt5.12.12/mkspecs/linux-g++ -I/home/user/gitManager -I/home/user/gitManager/src -I/home/user/gitManager/GeneratedFiles -I/home/user/gitManager -I/home/user/gitManager/GeneratedFiles/Debug -I/opt/qt5.12.12/include -I/opt/qt5.12.12/include/QtWidgets -I/opt/qt5.12.12/include/QtGui -I/opt/qt5.12.12/include/QtNetwork -I/opt/qt5.12.12/include/QtCore -I/opt/kpgcc_release/include/c++/9.3.1 -I/opt/kpgcc_release/include/c++/9.3.1/aarch64-unknown-linux-gnu -I/opt/kpgcc_release/include/c++/9.3.1/backward -I/opt/kpgcc_release/lib/gcc/aarch64-unknown-linux-gnu/9.3.1/include -I/opt/kpgcc_release/lib/gcc/aarch64-unknown-linux-gnu/9.3.1/include-fixed -I/usr/local/include -I/opt/kpgcc_release/include -I/usr/include/aarch64-linux-gnu -I/usr/include src/remoterepositorydialog.h -o GeneratedFiles/debug/moc_remoterepositorydialog.cpp
 
 GeneratedFiles/debug/moc_sshauthenticationdialog.cpp: src/sshauthenticationdialog.h \
 		/opt/qt5.12.12/include/QtWidgets/QDialog \
@@ -5190,8 +5301,33 @@ debug/remoterepositorydialog.o: src/remoterepositorydialog.cpp src/remotereposit
 		/opt/qt5.12.12/include/QtCore/qfiledevice.h \
 		/opt/qt5.12.12/include/QtGui/qvector2d.h \
 		/opt/qt5.12.12/include/QtGui/qtouchdevice.h \
-		src/platformutils.h \
+		src/gitrepositorymanager.h \
+		src/gittypes.h \
+		/opt/qt5.12.12/include/QtCore/QDateTime \
+		/opt/qt5.12.12/include/QtCore/qdatetime.h \
+		/opt/qt5.12.12/include/QtGui/QList \
+		/opt/qt5.12.12/include/QtCore/QMetaType \
 		/opt/qt5.12.12/include/QtCore/QString \
+		/opt/qt5.12.12/include/QtCore/QStringList \
+		/opt/qt5.12.12/include/QtCore/QHash \
+		/opt/qt5.12.12/include/QtCore/QObject \
+		src/platformutils.h \
+		/opt/qt5.12.12/include/QtWidgets/QComboBox \
+		/opt/qt5.12.12/include/QtWidgets/qcombobox.h \
+		/opt/qt5.12.12/include/QtWidgets/qabstractitemdelegate.h \
+		/opt/qt5.12.12/include/QtWidgets/qstyleoption.h \
+		/opt/qt5.12.12/include/QtWidgets/qabstractspinbox.h \
+		/opt/qt5.12.12/include/QtGui/qvalidator.h \
+		/opt/qt5.12.12/include/QtCore/qregularexpression.h \
+		/opt/qt5.12.12/include/QtGui/qicon.h \
+		/opt/qt5.12.12/include/QtWidgets/qslider.h \
+		/opt/qt5.12.12/include/QtWidgets/qabstractslider.h \
+		/opt/qt5.12.12/include/QtWidgets/qstyle.h \
+		/opt/qt5.12.12/include/QtWidgets/qtabbar.h \
+		/opt/qt5.12.12/include/QtWidgets/qtabwidget.h \
+		/opt/qt5.12.12/include/QtWidgets/qrubberband.h \
+		/opt/qt5.12.12/include/QtWidgets/qframe.h \
+		/opt/qt5.12.12/include/QtCore/qabstractitemmodel.h \
 		/opt/qt5.12.12/include/QtWidgets/QDialogButtonBox \
 		/opt/qt5.12.12/include/QtWidgets/qdialogbuttonbox.h \
 		/opt/qt5.12.12/include/QtCore/QDir \
@@ -5210,7 +5346,6 @@ debug/remoterepositorydialog.o: src/remoterepositorydialog.cpp src/remotereposit
 		/opt/qt5.12.12/include/QtWidgets/QHBoxLayout \
 		/opt/qt5.12.12/include/QtWidgets/QLabel \
 		/opt/qt5.12.12/include/QtWidgets/qlabel.h \
-		/opt/qt5.12.12/include/QtWidgets/qframe.h \
 		/opt/qt5.12.12/include/QtWidgets/QLineEdit \
 		/opt/qt5.12.12/include/QtWidgets/qlineedit.h \
 		/opt/qt5.12.12/include/QtGui/qtextcursor.h \
@@ -5222,7 +5357,6 @@ debug/remoterepositorydialog.o: src/remoterepositorydialog.cpp src/remotereposit
 		/opt/qt5.12.12/include/QtWidgets/QPushButton \
 		/opt/qt5.12.12/include/QtWidgets/qpushbutton.h \
 		/opt/qt5.12.12/include/QtWidgets/qabstractbutton.h \
-		/opt/qt5.12.12/include/QtGui/qicon.h \
 		/opt/qt5.12.12/include/QtWidgets/QRadioButton \
 		/opt/qt5.12.12/include/QtWidgets/qradiobutton.h \
 		/opt/qt5.12.12/include/QtCore/QSettings \
@@ -5599,6 +5733,9 @@ debug/moc_mainwindow.o: GeneratedFiles/debug/moc_mainwindow.cpp
 
 debug/moc_networkinterfacemodel.o: GeneratedFiles/debug/moc_networkinterfacemodel.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug/moc_networkinterfacemodel.o GeneratedFiles/debug/moc_networkinterfacemodel.cpp
+
+debug/moc_remoterepositorydialog.o: GeneratedFiles/debug/moc_remoterepositorydialog.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug/moc_remoterepositorydialog.o GeneratedFiles/debug/moc_remoterepositorydialog.cpp
 
 debug/moc_sshauthenticationdialog.o: GeneratedFiles/debug/moc_sshauthenticationdialog.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug/moc_sshauthenticationdialog.o GeneratedFiles/debug/moc_sshauthenticationdialog.cpp
