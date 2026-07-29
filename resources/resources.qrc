@@ -1,0 +1,11 @@
+<RCC>
+    <qresource prefix="/themes">
+        <file alias="dark.qss">dark.qss</file>
+        <file alias="light.qss">light.qss</file>
+    </qresource>
+    <qresource prefix="/icons">
+        <file alias="app.xpm">icons/app.xpm</file>
+        <file alias="codicon.ttf">icons/codicon.ttf</file>
+        <file alias="CODICON_LICENSE.txt">icons/CODICON_LICENSE.txt</file>
+    </qresource>
+</RCC>
