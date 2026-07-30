@@ -176,6 +176,12 @@ MainWindow::MainWindow(ThemeManager *themeManager, QWidget *parent)
     createStatusBar();
     connectManagerSignals();
     restoreApplicationState();
+
+    // 设置默认分割比例：40% 变更区，60% 提交历史
+    if (QSplitter *splitter = findChild<QSplitter *>(QStringLiteral("mainSplitter"))) {
+        splitter->setStretchFactor(0, 2);
+        splitter->setStretchFactor(1, 3);
+    }
     setThemeActions();
     updateRepositoryActions();
 
@@ -440,12 +446,12 @@ void MainWindow::createCentralWidget()
     m_commitEdit = new QPlainTextEdit(changesPanel);
     m_commitEdit->setObjectName(QStringLiteral("commitMessageEdit"));
     m_commitEdit->setPlaceholderText(QStringLiteral("消息（Ctrl+Enter 提交）"));
-    m_commitEdit->setMinimumHeight(34);
-    m_commitEdit->setMaximumHeight(52);
+    m_commitEdit->setMinimumHeight(36);
+    m_commitEdit->setMaximumHeight(48);
     changesLayout->addWidget(m_commitEdit);
 
     m_commitButton = new QPushButton(QStringLiteral("提交"), changesPanel);
-    m_commitButton->setObjectName(QStringLiteral("primaryButton"));
+    m_commitButton->setObjectName(QStringLiteral("commitSplitButton"));
     m_commitButton->setMinimumHeight(32);
     m_commitButton->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
 

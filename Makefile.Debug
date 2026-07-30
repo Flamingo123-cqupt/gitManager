@@ -227,7 +227,12 @@ compiler_rcc_make_all: GeneratedFiles/qrc_resources.cpp
 compiler_rcc_clean:
 	-$(DEL_FILE) GeneratedFiles\qrc_resources.cpp
 GeneratedFiles/qrc_resources.cpp: resources/resources.qrc \
-		../../Qt/5.12.12/mingw73_64/bin/rcc.exe
+		../../Qt/5.12.12/mingw73_64/bin/rcc.exe \
+		resources/dark.qss \
+		resources/light.qss \
+		resources/icons/app.xpm \
+		resources/icons/codicon.ttf \
+		resources/icons/CODICON_LICENSE.txt
 	D:\Qt\5.12.12\mingw73_64\bin\rcc.exe -name resources resources\resources.qrc -o GeneratedFiles\qrc_resources.cpp
 
 compiler_moc_predefs_make_all: GeneratedFiles/debug/moc_predefs.h
@@ -3748,6 +3753,13 @@ debug/filestatusmodel.o: src/filestatusmodel.cpp src/filestatusmodel.h \
 		../../Qt/5.12.12/mingw73_64/include/QtGui/QColor \
 		../../Qt/5.12.12/mingw73_64/include/QtCore/QFileInfo \
 		../../Qt/5.12.12/mingw73_64/include/QtCore/qfileinfo.h \
+		../../Qt/5.12.12/mingw73_64/include/QtGui/QPainter \
+		../../Qt/5.12.12/mingw73_64/include/QtGui/qpainter.h \
+		../../Qt/5.12.12/mingw73_64/include/QtGui/qtextoption.h \
+		../../Qt/5.12.12/mingw73_64/include/QtGui/qpen.h \
+		../../Qt/5.12.12/mingw73_64/include/QtGui/qfontinfo.h \
+		../../Qt/5.12.12/mingw73_64/include/QtGui/qfontmetrics.h \
+		../../Qt/5.12.12/mingw73_64/include/QtGui/QPixmap \
 		../../Qt/5.12.12/mingw73_64/include/QtGui/QStandardItem
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\filestatusmodel.o src\filestatusmodel.cpp
 

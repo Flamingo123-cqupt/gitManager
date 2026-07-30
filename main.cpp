@@ -73,6 +73,27 @@ int main(int argc, char *argv[])
     QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
     QCoreApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
 
+#ifdef Q_OS_LINUX
+    // 自动检测系统输入法框架，Qt 需要 QT_IM_MODULE 来加载对应的
+    // platforminputcontext 插件（如 libfcitxplatforminputcontextplugin.so）。
+    // 未设置时 QPlainTextEdit/QLineEdit 等控件无法切换到中文输入法。
+    if (qEnvironmentVariableIsEmpty("QT_IM_MODULE")) {
+        const QString xmodifiers = qEnvironmentVariable("XMODIFIERS");
+        const QString gtkIm = qEnvironmentVariable("GTK_IM_MODULE");
+        const QString imConfig = qEnvironmentVariable("QT_IM_MODULE_FALLBACK");
+        if (xmodifiers.contains(QStringLiteral("fcitx"), Qt::CaseInsensitive)
+                || gtkIm.contains(QStringLiteral("fcitx"), Qt::CaseInsensitive)) {
+            qputenv("QT_IM_MODULE", "fcitx");
+        } else if (xmodifiers.contains(QStringLiteral("ibus"), Qt::CaseInsensitive)
+                   || gtkIm.contains(QStringLiteral("ibus"), Qt::CaseInsensitive)) {
+            qputenv("QT_IM_MODULE", "ibus");
+        } else if (!imConfig.isEmpty()) {
+            qputenv("QT_IM_MODULE", imConfig.toLocal8Bit());
+        }
+        // 如果都检测不到，保持空值；此时依赖系统已全局设置 QT_IM_MODULE。
+    }
+#endif
+
     QApplication application(argc, argv);
     QCoreApplication::setOrganizationName(QStringLiteral("LinTools"));
     QCoreApplication::setApplicationName(QStringLiteral("GitManager"));

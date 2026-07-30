@@ -1,9 +1,29 @@
-#include "filestatusmodel.h"
+﻿#include "filestatusmodel.h"
 
 #include <QBrush>
 #include <QColor>
 #include <QFileInfo>
+#include <QPainter>
+#include <QPixmap>
 #include <QStandardItem>
+
+namespace {
+
+QIcon createStatusCircle(const QColor &color)
+{
+    const int size = 12;
+    QPixmap pixmap(size, size);
+    pixmap.fill(Qt::transparent);
+    QPainter painter(&pixmap);
+    painter.setRenderHint(QPainter::Antialiasing, true);
+    painter.setBrush(color);
+    painter.setPen(Qt::NoPen);
+    painter.drawEllipse(1, 1, size - 2, size - 2);
+    painter.end();
+    return QIcon(pixmap);
+}
+
+} // namespace
 
 FileStatusModel::FileStatusModel(QObject *parent)
     : QStandardItemModel(parent)
@@ -18,8 +38,8 @@ FileStatusModel::FileStatusModel(QObject *parent)
 void FileStatusModel::setStatuses(const QList<GitFileStatus> &statuses)
 {
     // 这里只移除旧数据行，不调用 clear()。QStandardItemModel::clear() 会同时清除
-    // 表头和列结构，QTreeView 随后可能丢失“路径列隐藏、文件名列拉伸”等设置，
-    // 最终出现文件名被压缩而右侧留有大片空白的问题。
+    // 表头和列结构，QTreeView 随后可能丢失"路径列隐藏、文件名列拉伸"等设置，
+    // 最终出现文件名被压缩而右侧留有大量空白的问题。
     if (rowCount() > 0) {
         removeRows(0, rowCount());
     }
@@ -47,11 +67,11 @@ void FileStatusModel::setStatuses(const QList<GitFileStatus> &statuses)
         }
     }
 
-    const auto addGroup = [this](const QString &title, const QList<GitFileStatus> &items) {
+    const auto addGroup = [this](const QString &title, const QList<GitFileStatus> &items, const QColor &color) {
         if (items.isEmpty()) {
             return;
         }
-        QStandardItem *group = createGroup(title, items.size());
+        QStandardItem *group = createGroup(title, items.size(), color);
         QStandardItem *countItem = new QStandardItem(QString::number(items.size()));
         countItem->setTextAlignment(Qt::AlignCenter);
         countItem->setForeground(QBrush(QColor(QStringLiteral("#9d9d9d"))));
@@ -62,10 +82,10 @@ void FileStatusModel::setStatuses(const QList<GitFileStatus> &statuses)
         }
     };
 
-    addGroup(QStringLiteral("冲突"), conflicts);
-    addGroup(QStringLiteral("暂存的更改"), staged);
-    addGroup(QStringLiteral("更改"), unstaged);
-    addGroup(QStringLiteral("未跟踪文件"), untracked);
+    addGroup(QStringLiteral("冲突"), conflicts, QColor(QStringLiteral("#F14C4C")));
+    addGroup(QStringLiteral("暂存的更改"), staged, QColor(QStringLiteral("#4EC9B0")));
+    addGroup(QStringLiteral("更改"), unstaged, QColor(QStringLiteral("#CCA700")));
+    addGroup(QStringLiteral("未跟踪文件"), untracked, QColor(QStringLiteral("#73C991")));
 }
 
 GitFileStatus FileStatusModel::statusAt(const QModelIndex &index) const
@@ -87,12 +107,13 @@ bool FileStatusModel::isFileIndex(const QModelIndex &index) const
             && !firstColumn.data(IsGroupRole).toBool();
 }
 
-QStandardItem *FileStatusModel::createGroup(const QString &title, int count)
+QStandardItem *FileStatusModel::createGroup(const QString &title, int count, const QColor &color)
 {
     Q_UNUSED(count)
     QStandardItem *group = new QStandardItem(title);
     group->setData(true, IsGroupRole);
     group->setFlags(Qt::ItemIsEnabled);
+    group->setIcon(createStatusCircle(color));
     QFont font = group->font();
     font.setBold(true);
     group->setFont(font);
@@ -123,7 +144,9 @@ void FileStatusModel::appendStatus(QStandardItem *group, const GitFileStatus &st
     } else if (status.category == FileCategory::Untracked) {
         color = QColor(QStringLiteral("#73C991"));
     }
+
     statusItem->setForeground(QBrush(color));
+    nameItem->setIcon(createStatusCircle(color));
     nameItem->setToolTip(status.path);
     pathItem->setToolTip(status.path);
 

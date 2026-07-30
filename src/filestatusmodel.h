@@ -27,7 +27,7 @@ public:
     bool isFileIndex(const QModelIndex &index) const;
 
 private:
-    QStandardItem *createGroup(const QString &title, int count);
+    QStandardItem *createGroup(const QString &title, int count, const QColor &color);
     void appendStatus(QStandardItem *group, const GitFileStatus &status);
     QString statusText(const GitFileStatus &status) const;
 };

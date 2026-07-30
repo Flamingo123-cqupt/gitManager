@@ -1,2 +1,17 @@
 需要修改的地方
 1.clone仓库输入远端地址后能够跳出已存在的分支供人选择
+
+
+麒麟 V10 上还需要做的
+1. 安装 fcitx 的 Qt5 插件（如果不装，代码设了 QT_IM_MODULE=fcitx 也找不到 .so）：
+sudo apt install fcitx-frontend-qt5
+验证插件是否存在：
+ls /usr/lib/*/qt5/plugins/platforminputcontexts/libfcitxplatforminputcontextplugin.so
+2. 确保系统输入法环境变量正确（通常在 ~/.profile 或 ~/.bashrc 里）：
+export XMODIFIERS=@im=fcitx
+export GTK_IM_MODULE=fcitx
+export QT_IM_MODULE=fcitx     # 现在代码会自动设，但这个作为兜底
+3. 重新编译（在麒麟 V10 上）：
+qmake GitManager.pro CONFIG+=release
+make -j4
+如果不想编译，也可以用 launch script 临时绕过——在启动 GitManager 的脚本里加一行 export QT_IM_MODULE=fcitx，然后确认插件已安装即可。
