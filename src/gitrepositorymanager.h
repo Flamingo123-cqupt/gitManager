@@ -1,4 +1,4 @@
-#ifndef GITREPOSITORYMANAGER_H
+﻿#ifndef GITREPOSITORYMANAGER_H
 #define GITREPOSITORYMANAGER_H
 
 #include "gittypes.h"
@@ -6,6 +6,9 @@
 #include <QHash>
 #include <QObject>
 #include <QStringList>
+
+class QFileSystemWatcher;
+class QTimer;
 
 class GitService;
 
@@ -168,6 +171,8 @@ private:
                                  const QString &remoteUrl,
                                  RemoteFollowUp followUp,
                                  const QString &remoteBranch = QString());
+    void setupFileWatcher(const QString &path);
+    void clearFileWatcher();
     void updateBusyState();
 
     QList<GitFileStatus> parseStatus(const QByteArray &output, QString *branch) const;
@@ -181,6 +186,8 @@ private:
     QString m_repositoryPath;
     QString m_currentBranch;
     int m_historySkip;
+    QFileSystemWatcher *m_fsWatcher;
+    QTimer *m_debounceTimer;
     bool m_busy;
 };
 

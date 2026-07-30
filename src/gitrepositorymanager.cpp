@@ -4,7 +4,10 @@
 #include "platformutils.h"
 
 #include <QDir>
+#include <QDirIterator>
 #include <QFileInfo>
+#include <QFileSystemWatcher>
+#include <QTimer>
 #include <QSaveFile>
 #include <QSet>
 
@@ -214,6 +217,8 @@ GitRepositoryManager::GitRepositoryManager(QObject *parent)
     : QObject(parent),
       m_gitService(new GitService(this)),
       m_historySkip(0),
+      m_fsWatcher(new QFileSystemWatcher(this)),
+      m_debounceTimer(new QTimer(this)),
       m_busy(false)
 {
     // 状态、分支和历史刷新可以并发执行。每条命令都在 pending 表中保存类型和上下文，
@@ -306,6 +311,7 @@ GitRepositoryManager::GitRepositoryManager(QObject *parent)
             if (request.type == RequestType::OpenRepository) {
                 m_repositoryPath.clear();
                 m_currentBranch.clear();
+                clearFileWatcher();
                 emit repositoryCleared();
             }
             emit operationError(request.operation,
@@ -324,6 +330,7 @@ GitRepositoryManager::GitRepositoryManager(QObject *parent)
             m_repositoryPath = PlatformUtils::normalizedPath(outputText(standardOutput));
             emit repositoryOpened(m_repositoryPath);
             refresh();
+            setupFileWatcher(m_repositoryPath);
             break;
         case RequestType::Status: {
             // status 输出是机器可读的 NUL 分隔格式，解析后再交给树模型。
@@ -1340,4 +1347,55 @@ QStringList GitRepositoryManager::parseRemoteBranches(const QByteArray &output) 
         }
     }
     return branches;
+}
+
+void GitRepositoryManager::setupFileWatcher(const QString &path)
+{
+    clearFileWatcher();
+
+    if (path.isEmpty()) {
+        return;
+    }
+
+    const QDir rootDir(path);
+    if (!rootDir.exists()) {
+        return;
+    }
+
+    // 递归添加所有子目录到监听列表，跳过 .git 目录以避免 Git 自身操作触发无意义的刷新。
+    // QFileSystemWatcher 的 directoryChanged 信号在目录内文件被增删改时都会触发。
+    const int maxWatchCount = 500;
+    QStringList pending;
+    pending.append(rootDir.absolutePath());
+    QStringList &dirs = pending;
+    dirs.reserve(maxWatchCount);
+
+    while (!dirs.isEmpty() && dirs.size() < maxWatchCount) {
+        const QString current = dirs.takeFirst();
+        m_fsWatcher->addPath(current);
+
+        QDirIterator it(current, QDir::Dirs | QDir::NoDotAndDotDot,
+                        QDirIterator::NoIteratorFlags);
+        while (it.hasNext()) {
+            it.next();
+            const QString subDir = it.filePath();
+            // 跳过 .git 目录及其所有子目录
+            if (it.fileName() == QStringLiteral(".git")) {
+                continue;
+            }
+            dirs.append(subDir);
+        }
+    }
+}
+
+void GitRepositoryManager::clearFileWatcher()
+{
+    const QStringList watched = m_fsWatcher->directories();
+    if (!watched.isEmpty()) {
+        m_fsWatcher->removePaths(watched);
+    }
+    const QStringList watchedFiles = m_fsWatcher->files();
+    if (!watchedFiles.isEmpty()) {
+        m_fsWatcher->removePaths(watchedFiles);
+    }
 }

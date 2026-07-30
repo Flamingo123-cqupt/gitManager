@@ -165,6 +165,25 @@ QTreeView#fileTree::item {
     padding: 2px 4px;
 }
 
+QTreeView#commitTree::item {
+    padding: 0;
+}
+
+QLabel#diffPaneHeader {
+    background-color: #252526;
+    color: #cccccc;
+    border-bottom: 1px solid #3c3c3c;
+    padding: 7px 10px;
+    font-weight: 600;
+}
+
+QPlainTextEdit#commitDiffPane {
+    background-color: #1e1e1e;
+    border: 0;
+    border-radius: 0;
+    padding: 6px 0;
+}
+
 QTreeView::item:hover, QListView::item:hover, QTableWidget::item:hover {
     background-color: #2a2d2e;
 }
